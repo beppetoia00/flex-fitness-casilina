@@ -1,0 +1,34 @@
+{
+  "name": "flex-fitness-casilina",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "genera:icone": "node scripts/genera-icone.mjs",
+    "genera:mappa": "node scripts/genera-mappa.mjs",
+    "test:e2e": "playwright test",
+    "lighthouse": "npx -y lighthouse@13 http://localhost:3000/ --only-categories=performance,accessibility,seo --form-factor=mobile --chrome-flags=\"--headless=new\" --output=html --output-path=./lighthouse-report.html"
+  },
+  "dependencies": {
+    "lucide-react": "^1.93.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

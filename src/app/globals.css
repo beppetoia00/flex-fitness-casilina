@@ -1,0 +1,855 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------------------------
+ * §2.2 Palette (estratta dal logo) — token del brief
+ * ------------------------------------------------------------------------------------------- */
+:root {
+  --flex-black: #1d1d1b;
+  --flex-black-deep: #121211;
+  --flex-red: #e4151f;
+  --flex-red-hover: #b80f18;
+  --flex-white: #ffffff;
+  --flex-chrome: linear-gradient(160deg, #ffffff 0%, #d9d9d9 35%, #8c8c8c 70%, #3a3a3a 100%);
+  --flex-grey: #a3a3a3;
+  --flex-light: #f4f4f4;
+  /* Aggiunta per l'accessibilità: rosso per testo PICCOLO su fondo scuro (5,5:1). #E4151F su nero è 3,6:1. */
+  --flex-red-light: #ff5a5f;
+  --whatsapp: #25d366;
+  --header-h: 64px;
+  --mobile-bar-h: 60px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 80px;
+  }
+}
+
+@theme inline {
+  --color-flex-black: var(--flex-black);
+  --color-flex-black-deep: var(--flex-black-deep);
+  --color-flex-red: var(--flex-red);
+  --color-flex-red-hover: var(--flex-red-hover);
+  --color-flex-white: var(--flex-white);
+  --color-flex-grey: var(--flex-grey);
+  --color-flex-light: var(--flex-light);
+  --color-flex-red-light: var(--flex-red-light);
+  --color-whatsapp: var(--whatsapp);
+  --font-display: var(--font-barlow), "Arial Narrow", Arial, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------------------------- */
+@layer base {
+  html {
+    background: var(--flex-black);
+    color: var(--flex-white);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* §9: focus visibile, outline rosso 2px (staccato dal bordo per restare visibile sui bottoni rossi) */
+  :focus-visible {
+    outline: 2px solid var(--flex-red);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--flex-red);
+    color: #fff;
+  }
+
+  /* gli ancoraggi non finiscono sotto l'header sticky */
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Tipografia (§2.3)
+ * ------------------------------------------------------------------------------------------- */
+@utility font-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1.02;
+}
+
+@utility font-button {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+/* Effetto cromato di "FLEX": gradiente del brief applicato riga per riga (box-decoration-break),
+   così anche l'ultima riga di un titolo lungo resta leggibile. */
+@utility text-chrome {
+  background-image: var(--flex-chrome);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-right: 0.06em; /* il corsivo sporge a destra: evita il taglio dell'ultima lettera */
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-chrome {
+    color: var(--flex-white);
+    -webkit-text-fill-color: var(--flex-white);
+    background: none;
+  }
+}
+
+@utility text-keyword {
+  color: var(--flex-red);
+  -webkit-text-fill-color: var(--flex-red);
+  padding-right: 0.06em;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Componenti
+ * ------------------------------------------------------------------------------------------- */
+@layer components {
+  /* Bottone principale (§2.4): rosso pieno, angoli 6px, minimo 52px, ombra rossa al passaggio */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    background: var(--flex-red);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: 1.1875rem;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+  .btn-primary:hover {
+    background: var(--flex-red-hover);
+    box-shadow: 0 10px 28px -8px rgb(228 21 31 / 0.65);
+  }
+  .btn-primary:active {
+    background: var(--flex-red-hover);
+    transform: translateY(1px);
+  }
+  .btn-primary[aria-disabled="true"],
+  .btn-primary:disabled {
+    cursor: progress;
+    background: var(--flex-red-hover);
+    box-shadow: none;
+  }
+  @media (min-width: 768px) {
+    .btn-primary {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Bottone secondario: contorno bianco su fondo scuro */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    border: 2px solid rgb(255 255 255 / 0.85);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: 1.125rem;
+    line-height: 1.1;
+    text-align: center;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .btn-secondary:hover {
+    background: #fff;
+    color: var(--flex-black);
+  }
+
+  /* WhatsApp: verde del brand con testo scuro (bianco su #25D366 = 1,98:1, non accessibile) */
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    background: var(--whatsapp);
+    color: var(--flex-black-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: 1.125rem;
+    line-height: 1.1;
+    text-align: center;
+    transition: filter 0.2s ease;
+  }
+  .btn-whatsapp:hover {
+    filter: brightness(0.92);
+  }
+
+  /* Badge inclinato −8° (come lo swoosh del logo) */
+  .badge-skew {
+    display: inline-block;
+    transform: skewX(-8deg);
+    background: var(--flex-red);
+    color: #fff;
+    padding: 0.4rem 0.9rem;
+    border-radius: 3px;
+  }
+  .badge-skew > span {
+    display: inline-block;
+    transform: skewX(8deg);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  /* Trattini rossi inclinati usati come separatori e accenti */
+  .skew-bars {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .skew-bars > i {
+    display: block;
+    width: 22px;
+    height: 6px;
+    background: var(--flex-red);
+    transform: skewX(-8deg);
+  }
+  .skew-bars > i:nth-child(2) {
+    opacity: 0.6;
+  }
+  .skew-bars > i:nth-child(3) {
+    opacity: 0.3;
+  }
+
+  /* Campi del modulo: label vere, testo 16px (niente zoom automatico su iPhone) */
+  .field-input {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 0.7rem 0.9rem;
+    border-radius: 6px;
+    border: 1.5px solid #4a4a47;
+    background: var(--flex-black);
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.4;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .field-input::placeholder {
+    color: #8a8a86;
+  }
+  .field-input:hover {
+    border-color: #6b6b67;
+  }
+  .field-input:focus {
+    border-color: var(--flex-red);
+    box-shadow: 0 0 0 3px rgb(228 21 31 / 0.25);
+    outline: none;
+  }
+  .field-input:focus-visible {
+    outline: 2px solid var(--flex-red);
+    outline-offset: 2px;
+  }
+  .field-input[aria-invalid="true"] {
+    border-color: var(--flex-red-light);
+  }
+  select.field-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    padding-right: 2.6rem;
+  }
+  select.field-input:invalid,
+  select.field-input option[value=""] {
+    color: #8a8a86;
+  }
+  select.field-input option {
+    color: #fff;
+    background: var(--flex-black);
+  }
+
+  /* Chip radio (fascia oraria) */
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid #4a4a47;
+    color: #fff;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .chip input:hover + span {
+    border-color: #8a8a86;
+  }
+  .chip input:checked + span {
+    background: var(--flex-red);
+    border-color: var(--flex-red);
+    font-weight: 600;
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--flex-red);
+    outline-offset: 3px;
+  }
+
+  .checkbox {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    accent-color: var(--flex-red);
+    cursor: pointer;
+  }
+
+  /* Riga di separazione inclinata tra sezioni (skew −8°) */
+  .section-edge {
+    position: relative;
+  }
+  .section-edge::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(240px, 50vw);
+    height: 6px;
+    transform: translate(-50%, -50%) skewX(-8deg);
+    background: linear-gradient(90deg, transparent, var(--flex-red) 20%, var(--flex-red) 80%, transparent);
+  }
+
+  /* Carosello recensioni: scorrimento a scatti su mobile, griglia su desktop */
+  .carousel {
+    /* contiene anche gli elementi posizionati (es. testo sr-only): senza, allargano la pagina su mobile */
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 66%;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    padding: 0.25rem 1rem 1rem;
+    margin-inline: -1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--flex-red) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .carousel > * {
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) {
+    .carousel {
+      grid-auto-columns: 46%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .carousel {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      overflow: visible;
+      margin-inline: 0;
+      padding: 0;
+      scroll-snap-type: none;
+    }
+  }
+
+  /* FAQ con <details>: niente JavaScript, accessibile da tastiera */
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Barra fissa mobile (§4.13): nascosta quando il modulo è a schermo o il banner cookie è aperto */
+  .mobile-bar {
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s;
+  }
+  .mobile-bar[data-hidden="true"] {
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+  html:not([data-consent="decided"]) .mobile-bar,
+  html[data-cookie-banner="open"] .mobile-bar {
+    visibility: hidden;
+  }
+
+  /* Spazio in fondo per la barra fissa mobile, così non copre il footer */
+  @media (max-width: 767.98px) {
+    body:has(.mobile-bar) {
+      padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Banner cookie: nell'HTML statico, nascosto subito se la scelta è già salvata */
+  html[data-consent="decided"] .cookie-banner[data-prerender] {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Sfondo in movimento (hero e CTA finale): solo transform, si ferma con "riduci movimento"
+ * ------------------------------------------------------------------------------------------- */
+.motion-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.motion-bg__stripes {
+  position: absolute;
+  inset: -10% -40%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 54px,
+    rgb(255 255 255 / 0.045) 54px 56px
+  );
+  transform: skewX(-8deg);
+  animation: motion-stripes 7s linear infinite;
+  will-change: transform;
+}
+.motion-bg__glow {
+  position: absolute;
+  width: 80vmax;
+  height: 80vmax;
+  left: -35vmax;
+  top: -40vmax;
+  background: radial-gradient(closest-side, rgb(228 21 31 / 0.32), rgb(228 21 31 / 0.08) 55%, transparent 72%);
+  animation: motion-glow 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.motion-bg__glow--b {
+  left: auto;
+  right: -45vmax;
+  top: auto;
+  bottom: -50vmax;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.07), transparent 70%);
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+.motion-bg__swoosh {
+  position: absolute;
+  left: -45%;
+  width: 45%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgb(228 21 31 / 0.9) 55%, #fff);
+  transform: skewX(-8deg);
+  opacity: 0;
+  animation: motion-swoosh 9s cubic-bezier(0.55, 0, 0.35, 1) infinite;
+  will-change: transform, opacity;
+}
+.motion-bg__swoosh:nth-child(4) {
+  top: 22%;
+  animation-delay: 0s;
+}
+.motion-bg__swoosh:nth-child(5) {
+  top: 58%;
+  height: 2px;
+  animation-delay: 3s;
+}
+.motion-bg__swoosh:nth-child(6) {
+  top: 84%;
+  animation-delay: 6s;
+}
+.motion-bg__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, var(--flex-black) 100%);
+}
+
+@keyframes motion-stripes {
+  to {
+    transform: skewX(-8deg) translate3d(-56px, 0, 0);
+  }
+}
+@keyframes motion-glow {
+  to {
+    transform: translate3d(38vw, 22vh, 0) scale(1.1);
+  }
+}
+@keyframes motion-swoosh {
+  0% {
+    transform: skewX(-8deg) translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  55%,
+  100% {
+    transform: skewX(-8deg) translate3d(360%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Comparsa allo scroll (§2.4) — solo sotto la piega e solo con JavaScript attivo
+ * ------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  [data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  [data-reveal-state="shown"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-bg *,
+  .motion-bg {
+    animation: none !important;
+  }
+  .motion-bg__swoosh {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Pagine legali (/privacy, /cookie)
+ * ------------------------------------------------------------------------------------------- */
+.legal {
+  color: rgb(255 255 255 / 0.88);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.legal h2 {
+  margin-top: 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: #fff;
+}
+.legal h3 {
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+}
+.legal p,
+.legal ul,
+.legal table {
+  margin-top: 0.9rem;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal li + li {
+  margin-top: 0.4rem;
+}
+.legal a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal strong {
+  color: #fff;
+}
+.legal .table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  min-width: 560px;
+}
+.legal th,
+.legal td {
+  border: 1px solid rgb(255 255 255 / 0.15);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.legal th {
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Caricamento iniziale con il logo (1,2 s). Sparisce solo con CSS: non può restare bloccato.
+ * ------------------------------------------------------------------------------------------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--flex-black);
+  animation: splash-out var(--splash-ms, 1200ms) linear forwards;
+}
+html[data-splash="off"] .splash {
+  display: none;
+}
+.splash__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.splash__logo {
+  width: 240px;
+  height: auto;
+  animation: splash-logo 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.splash__bar {
+  position: relative;
+  display: block;
+  width: 168px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.12);
+  transform: skewX(-8deg);
+}
+.splash__bar > i {
+  position: absolute;
+  inset: 0;
+  background: var(--flex-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: splash-bar calc(var(--splash-ms, 1200ms) * 0.8) cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+}
+@media (min-width: 768px) {
+  .splash__logo {
+    width: 320px;
+  }
+  .splash__bar {
+    width: 220px;
+  }
+}
+@keyframes splash-out {
+  0%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes splash-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Bottoni dinamici: sollevamento al passaggio, riflesso di luce, bagliore e freccia in movimento
+ * ------------------------------------------------------------------------------------------- */
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-arrow {
+  transition: transform 0.2s ease;
+}
+.btn-primary:hover .btn-arrow,
+a:hover > .btn-arrow {
+  transform: translateX(4px);
+}
+/* riflesso che attraversa il bottone ogni ~4 secondi */
+.btn-fx {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.btn-fx::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  transform: translateX(-180%) skewX(-20deg);
+  animation: btn-shine 4s ease-in-out infinite;
+}
+.btn-primary:disabled .btn-fx {
+  display: none;
+}
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-180%) skewX(-20deg);
+  }
+  30%,
+  100% {
+    transform: translateX(380%) skewX(-20deg);
+  }
+}
+/* bagliore rosso che pulsa intorno ai bottoni principali */
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: 12px;
+  background: rgb(228 21 31 / 0.6);
+  filter: blur(12px);
+  opacity: 0.3;
+  animation: btn-glow 2.6s ease-in-out infinite;
+}
+@keyframes btn-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+/* fiamma della barra mobile */
+.flame-flicker {
+  transform-origin: 50% 85%;
+  animation: flame-flicker 1.8s ease-in-out infinite;
+}
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.15) rotate(-7deg);
+  }
+  50% {
+    transform: scale(0.95) rotate(4deg);
+  }
+  75% {
+    transform: scale(1.08) rotate(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* caricamento: resta fermo e sparisce di colpo a 1,2 s */
+  .splash {
+    animation-timing-function: steps(1, end);
+  }
+  .splash__logo {
+    animation: none;
+  }
+  .splash__bar {
+    display: none;
+  }
+  .btn-fx::after,
+  .btn-glow::before,
+  .flame-flicker {
+    animation: none !important;
+  }
+  .btn-fx::after {
+    display: none;
+  }
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-primary:hover .btn-arrow {
+    transform: none;
+  }
+}
