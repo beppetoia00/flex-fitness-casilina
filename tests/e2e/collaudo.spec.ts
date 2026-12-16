@@ -796,6 +796,24 @@ test.describe("altri requisiti del brief", () => {
     expect(ctas.filter((h) => h === "#prova-gratuita").length).toBeGreaterThanOrEqual(7);
   });
 
+  test("GDPR: informativa breve visibile sotto il modulo con titolare, diritti e link all'informativa completa", async ({ page }) => {
+    await page.goto("/");
+    const notice = page.locator("#informativa-breve");
+    await notice.scrollIntoViewIfNeeded();
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText("Informativa breve (art. 13 GDPR)");
+    await expect(notice).toContainText("Titolare del trattamento: Morex S.S.D. a r.l. (Flex Fitness), Via Raffaele de Ferrari 88, 00133 Roma");
+    await expect(notice).toContainText("accesso, rettifica o cancellazione");
+    await expect(notice.getByRole("link", { name: "flexfitnesscasilina@gmail.com" })).toHaveAttribute("href", "mailto:flexfitnesscasilina@gmail.com");
+    const full = notice.getByRole("link", { name: "Leggi l'informativa completa" });
+    await expect(full).toHaveAttribute("href", "/privacy");
+    await expect(full).toHaveAttribute("target", "_blank");
+    // sta nella card del modulo, sotto il bottone di invio
+    const submitBox = (await submitButton(page).boundingBox())!;
+    const noticeBox = (await notice.boundingBox())!;
+    expect(noticeBox.y).toBeGreaterThan(submitBox.y + submitBox.height);
+  });
+
   test("§6.1 caselle di consenso NON pre-spuntate", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#consenso_privacy")).not.toBeChecked();

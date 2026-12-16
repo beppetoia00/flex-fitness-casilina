@@ -590,6 +590,12 @@ export const form = {
   submit: "ATTIVA IL MIO PASS GRATUITO",
   submitting: "Invio in corso...",
   reassurance: "I tuoi dati sono al sicuro. Niente spam, promesso.",
+  /** Informativa breve GDPR sotto il modulo (richiesta del 17/12/2026); riprende l'informativa completa. */
+  privacyNotice: {
+    title: "Informativa breve (art. 13 GDPR)",
+    text: `Titolare del trattamento: ${business.legalName} (${business.brand}), ${business.address.street}, ${business.address.postalCode} ${business.address.city}. Usiamo i tuoi dati solo per ricontattarti sulla prova gratuita e, se lo accetti, per inviarti offerte e novità. Puoi chiedere in ogni momento accesso, rettifica o cancellazione dei tuoi dati scrivendo a`,
+    link: "Leggi l'informativa completa",
+  },
   errors: {
     nome: "Inserisci il tuo nome (almeno 2 caratteri)",
     cognome: "Inserisci il tuo cognome (almeno 2 caratteri)",
