@@ -405,6 +405,21 @@ export function LeadForm() {
           {form.reassurance}
         </p>
       </form>
+
+      <p
+        id="informativa-breve"
+        className="mt-5 border-t border-white/10 pt-4 text-[0.8125rem] leading-relaxed text-flex-grey"
+      >
+        <strong className="font-semibold text-white/90">{form.privacyNotice.title}.</strong>{" "}
+        {form.privacyNotice.text}{" "}
+        <a href={contacts.email.href} className="whitespace-nowrap underline underline-offset-2 hover:text-white">
+          {contacts.email.display}
+        </a>
+        .{" "}
+        <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-white underline underline-offset-2">
+          {form.privacyNotice.link}
+        </a>
+      </p>
     </section>
   );
 }
