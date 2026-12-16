@@ -393,7 +393,10 @@ export function LeadForm() {
               {form.submitting}
             </>
           ) : (
-            form.submit
+            <>
+              <span className="btn-fx" aria-hidden="true" />
+              {form.submit}
+            </>
           )}
         </button>
 

@@ -71,7 +71,7 @@ export function MapEmbed() {
           className="btn-primary absolute bottom-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap shadow-[0_12px_30px_-10px_rgb(0_0_0/0.8)]"
         >
           {m.cta}
-          <ArrowRight className="size-5" aria-hidden="true" />
+          <ArrowRight className="btn-arrow size-5" aria-hidden="true" />
         </a>
 
         {!mapsAllowed || !iframeLoaded ? (

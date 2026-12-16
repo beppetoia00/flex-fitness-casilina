@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { form, offer } from "@/content";
 import { formatEuro, stackTotal, visibleStackItems } from "@/lib/offer";
 import { HighlightTitle } from "./HighlightTitle";
@@ -64,8 +65,10 @@ export function Offer() {
           {showScarcity ? (
             <p className="mx-auto mt-4 max-w-xl text-white/85">{offer.scarcity.text(scarcityN as number)}</p>
           ) : null}
-          <a href={`#${form.anchor}`} className="btn-primary mt-8 w-full !min-h-[60px] !text-[1.35rem] sm:w-auto sm:px-12">
+          <a href={`#${form.anchor}`} className="btn-primary btn-glow mt-8 w-full !min-h-[60px] !text-[1.35rem] sm:w-auto sm:px-12">
+            <span className="btn-fx" aria-hidden="true" />
             {offer.cta}
+            <ArrowRight className="btn-arrow size-6 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </div>

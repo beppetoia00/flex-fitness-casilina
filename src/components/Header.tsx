@@ -42,6 +42,7 @@ export function Header({ variant = "landing" }: { variant?: "landing" | "minimal
                 {contacts.phone.display}
               </a>
               <a href={`#${form.anchor}`} className="btn-primary !min-h-12 !px-5">
+                <span className="btn-fx" aria-hidden="true" />
                 {header.cta}
               </a>
             </div>

@@ -68,6 +68,15 @@ file per la lista completa:
 | Privacy approvata dal titolare | `legal.privacyIsDraft` → `false` | Banner "Bozza — …" in cima a /privacy |
 | Date delle recensioni | `showReviewDates` | Mostrate; si nascondono da sole dopo il 31/01/2027 |
 
+## Caricamento iniziale e animazioni
+
+- Schermata di caricamento con il logo: `splash` in `src/content.ts` (`enabled`, `durationMs`, predefinito 1200 ms).
+  Compare solo alla prima pagina aperta nella sessione (non dopo un ricaricamento né su `/grazie`), sparisce solo con
+  CSS anche se JavaScript non parte e, con "riduci movimento", resta ferma e sparisce di colpo.
+- Bottoni dinamici (classi `btn-fx`, `btn-glow`, `btn-arrow` in `globals.css`): riflesso di luce, bagliore rosso e
+  freccia in movimento sui bottoni principali; sfondo animato nell'hero e nella CTA finale. Tutto in CSS e fermo con
+  "riduci movimento".
+
 ## Asset generati
 
 - `npm run genera:icone` → favicon, `icon.png`, `apple-icon.png` dal monogramma "FF" del logo + logo leggero per l'immagine Open Graph.

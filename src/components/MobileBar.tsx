@@ -46,7 +46,7 @@ export function MobileBar() {
           {mobileBar.whatsapp}
         </a>
         <a href={`#${form.anchor}`} className={`${item} bg-flex-red text-white`}>
-          <Flame className="size-5" aria-hidden="true" />
+          <Flame className="flame-flicker size-5" aria-hidden="true" />
           {mobileBar.trial}
         </a>
       </div>

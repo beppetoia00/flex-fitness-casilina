@@ -3,9 +3,11 @@ import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { seo, site } from "@/content";
 import { consentHeadScript } from "@/lib/consent";
+import { splashHeadScript } from "@/lib/splash";
 import { getSiteUrl } from "@/lib/site";
 import { CookieBanner } from "@/components/CookieBanner";
 import { Footer } from "@/components/Footer";
+import { Splash } from "@/components/Splash";
 import { Trackers } from "@/components/Trackers";
 
 // §2.3 Font self-hosted da next/font: nessuna richiesta ai server Google dal browser.
@@ -61,8 +63,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Prima del primo paint: nasconde il banner cookie a chi ha già scelto (nessun lampeggio). */}
         <script dangerouslySetInnerHTML={{ __html: consentHeadScript }} />
+        {/* Caricamento iniziale solo alla prima pagina della sessione. */}
+        <script dangerouslySetInnerHTML={{ __html: splashHeadScript }} />
       </head>
       <body>
+        <Splash />
         {children}
         <Footer />
         <CookieBanner />

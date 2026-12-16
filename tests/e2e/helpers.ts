@@ -31,8 +31,10 @@ const CORS = {
   "access-control-allow-headers": "content-type, accept",
 };
 
-export const test = base.extend<{ consentState: ConsentState; net: Net; errors: string[] }>({
+export const test = base.extend<{ consentState: ConsentState; showSplash: boolean; net: Net; errors: string[] }>({
   consentState: ["rejected", { option: true }],
+  // di default i test saltano la schermata di caricamento (1,2 s) come chi l'ha già vista nella sessione
+  showSplash: [false, { option: true }],
 
   // Intercetta TUTTE le richieste esterne: nessun dato esce davvero durante il collaudo.
   net: [
@@ -92,7 +94,10 @@ export const test = base.extend<{ consentState: ConsentState; net: Net; errors: 
     await use(errors);
   },
 
-  page: async ({ page, consentState }, use) => {
+  page: async ({ page, consentState, showSplash }, use) => {
+    if (!showSplash) {
+      await page.addInitScript(() => sessionStorage.setItem("flex_splash_seen", "1"));
+    }
     if (consentState !== "unset") {
       await page.addInitScript((state) => {
         if (localStorage.getItem("flex_consent")) return;

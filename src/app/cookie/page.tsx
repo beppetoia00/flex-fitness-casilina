@@ -62,6 +62,12 @@ export default function CookiePage() {
               <td>Fino alla chiusura della scheda</td>
             </tr>
             <tr>
+              <td>flex_splash_seen</td>
+              <td>sessionStorage, prima parte</td>
+              <td>Mostra la schermata di caricamento solo alla prima pagina aperta.</td>
+              <td>Fino alla chiusura della scheda</td>
+            </tr>
+            <tr>
               <td>flex_lead_pending, flex_lead_sent_*</td>
               <td>sessionStorage, prima parte</td>
               <td>Evitano di contare due volte la stessa richiesta inviata.</td>

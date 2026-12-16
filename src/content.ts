@@ -104,6 +104,12 @@ export const googleRating = { value: 4.1, count: 166 };
 export const callbackWithin24h: boolean | Todo = TODO;
 const richiamo = callbackWithin24h === true ? "entro 24 ore lavorative" : "il prima possibile";
 
+/** Schermata di caricamento con il logo (richiesta del 16/12/2026): solo alla prima pagina della sessione. */
+export const splash = {
+  enabled: true,
+  durationMs: 1200,
+};
+
 /* ------------------------------------------------------------------------------------------------
  * §4.1 HEADER e §4.2 HERO
  * ---------------------------------------------------------------------------------------------- */

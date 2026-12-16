@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { contacts, form, googleRating, hero } from "@/content";
 import { HighlightTitle } from "./HighlightTitle";
 import { GoogleG, Stars } from "./icons";
@@ -59,8 +59,10 @@ export function Hero() {
             </span>
           </a>
           <div className="mt-8 lg:hidden">
-            <a href={`#${form.anchor}`} className="btn-primary w-full !text-[1.3rem]">
+            <a href={`#${form.anchor}`} className="btn-primary btn-glow w-full !text-[1.3rem]">
+              <span className="btn-fx" aria-hidden="true" />
               {hero.mobileCta}
+              <ArrowRight className="btn-arrow size-5 shrink-0" aria-hidden="true" />
             </a>
             <a
               href={contacts.whatsapp.prefilledUrl}

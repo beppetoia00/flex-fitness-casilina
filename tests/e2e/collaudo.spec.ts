@@ -760,6 +760,29 @@ test.describe("§11.26 · nessun testo [DA CONFERMARE] o TODO visibile", () => {
 });
 
 /* ----------------------------------------------------------------------------------------------
+ * Caricamento iniziale con il logo (richiesta del 16/12/2026)
+ * -------------------------------------------------------------------------------------------- */
+
+test.describe("caricamento iniziale con il logo", () => {
+  test.use({ showSplash: true });
+  test("compare alla prima pagina, sparisce entro 1,2 s e non ricompare ricaricando né su /grazie", async ({ page }) => {
+    await page.goto("/");
+    const splash = page.locator(".splash");
+    await expect(splash).toBeVisible();
+    await expect(splash).toHaveAttribute("aria-hidden", "true");
+    await expect(splash.locator("img")).toHaveAttribute("alt", "");
+    await expect(splash).toBeHidden({ timeout: 2500 });
+    // dopo la scomparsa i click arrivano alla pagina
+    await expect(page.getByRole("link", { name: /PROVA GRATIS/ }).first()).toBeVisible();
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-splash", "off");
+    await expect(page.locator(".splash")).toBeHidden();
+    await page.goto("/grazie?n=Test");
+    await expect(page.locator(".splash")).toBeHidden();
+  });
+});
+
+/* ----------------------------------------------------------------------------------------------
  * Altri requisiti del brief verificabili in automatico
  * -------------------------------------------------------------------------------------------- */
 

@@ -650,3 +650,206 @@
   background: rgb(255 255 255 / 0.06);
   color: #fff;
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Caricamento iniziale con il logo (1,2 s). Sparisce solo con CSS: non può restare bloccato.
+ * ------------------------------------------------------------------------------------------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--flex-black);
+  animation: splash-out var(--splash-ms, 1200ms) linear forwards;
+}
+html[data-splash="off"] .splash {
+  display: none;
+}
+.splash__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.splash__logo {
+  width: 240px;
+  height: auto;
+  animation: splash-logo 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.splash__bar {
+  position: relative;
+  display: block;
+  width: 168px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.12);
+  transform: skewX(-8deg);
+}
+.splash__bar > i {
+  position: absolute;
+  inset: 0;
+  background: var(--flex-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: splash-bar calc(var(--splash-ms, 1200ms) * 0.8) cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+}
+@media (min-width: 768px) {
+  .splash__logo {
+    width: 320px;
+  }
+  .splash__bar {
+    width: 220px;
+  }
+}
+@keyframes splash-out {
+  0%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes splash-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Bottoni dinamici: sollevamento al passaggio, riflesso di luce, bagliore e freccia in movimento
+ * ------------------------------------------------------------------------------------------- */
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-arrow {
+  transition: transform 0.2s ease;
+}
+.btn-primary:hover .btn-arrow,
+a:hover > .btn-arrow {
+  transform: translateX(4px);
+}
+/* riflesso che attraversa il bottone ogni ~4 secondi */
+.btn-fx {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.btn-fx::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  transform: translateX(-180%) skewX(-20deg);
+  animation: btn-shine 4s ease-in-out infinite;
+}
+.btn-primary:disabled .btn-fx {
+  display: none;
+}
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-180%) skewX(-20deg);
+  }
+  30%,
+  100% {
+    transform: translateX(380%) skewX(-20deg);
+  }
+}
+/* bagliore rosso che pulsa intorno ai bottoni principali */
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: 12px;
+  background: rgb(228 21 31 / 0.6);
+  filter: blur(12px);
+  opacity: 0.3;
+  animation: btn-glow 2.6s ease-in-out infinite;
+}
+@keyframes btn-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+/* fiamma della barra mobile */
+.flame-flicker {
+  transform-origin: 50% 85%;
+  animation: flame-flicker 1.8s ease-in-out infinite;
+}
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.15) rotate(-7deg);
+  }
+  50% {
+    transform: scale(0.95) rotate(4deg);
+  }
+  75% {
+    transform: scale(1.08) rotate(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* caricamento: resta fermo e sparisce di colpo a 1,2 s */
+  .splash {
+    animation-timing-function: steps(1, end);
+  }
+  .splash__logo {
+    animation: none;
+  }
+  .splash__bar {
+    display: none;
+  }
+  .btn-fx::after,
+  .btn-glow::before,
+  .flame-flicker {
+    animation: none !important;
+  }
+  .btn-fx::after {
+    display: none;
+  }
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-primary:hover .btn-arrow {
+    transform: none;
+  }
+}
