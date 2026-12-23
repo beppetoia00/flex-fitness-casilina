@@ -692,3 +692,63 @@ export const seo = {
   privacyTitle: "Informativa privacy – Flex Fitness Casilina",
   cookieTitle: "Cookie policy – Flex Fitness Casilina",
 };
+
+/* ------------------------------------------------------------------------------------------------
+ * PAGINA /qr — volantino di Natale "Inquadra il QR e vinci 2 mesi gratis"
+ * Il QR stampato punta a https://flex-fitness-casilina.vercel.app/qr: NON cambiare il percorso.
+ * ---------------------------------------------------------------------------------------------- */
+
+export const qrPromo = {
+  metaTitle: "Il tuo regalo: 2 mesi gratis – Flex Fitness Casilina",
+  fonte: "volantino-qr",
+  campagna: "natale-2026",
+  /** Chiave localStorage: chi ha già ritirato il regalo rivede il suo codice. */
+  storageKey: "flex_qr_regalo",
+  gift: {
+    title: "HAI INQUADRATO IL QR GIUSTO",
+    subtitle: "Il tuo regalo di Natale ti aspetta. Toccalo per aprirlo.",
+    hint: "👆 Tocca il regalo",
+    ariaLabel: "Apri il regalo",
+  },
+  prize: {
+    badge: "🎁 IL TUO REGALO",
+    title: "2 MESI GRATIS",
+    extraBefore: "+ SETTIMANA DI PROVA GRATUITA",
+    extraHighlight: "INCLUSA",
+    text: "Lascia i tuoi dati qui sotto: ti richiamiamo noi per attivare il tuo regalo e fissare il primo ingresso.",
+    /** TODO [DA CONFERMARE]: condizioni del regalo (es. "Valido per nuove iscrizioni fino al 31/01/2027. Un regalo per persona."). Vuoto = riga nascosta. */
+    conditions: "",
+  },
+  form: {
+    title: "RITIRA IL TUO REGALO",
+    alreadyMember: {
+      label: "Sei già iscritto a Flex Fitness?",
+      options: [
+        { value: "NO", label: "No, sono nuovo" },
+        { value: "SI", label: "Sì, sono già iscritto" },
+      ],
+      error: "Dicci se sei già iscritto",
+    },
+    submit: "🎁 RITIRA I MIEI 2 MESI GRATIS",
+    reassurance: "I tuoi dati arrivano solo a Flex Fitness. Niente spam.",
+    emailSubject: (nome: string, cognome: string, codice: string) =>
+      `🎁 Volantino QR — ${nome} ${cognome} — ${codice}`,
+  },
+  already: {
+    title: "HAI GIÀ RITIRATO IL TUO REGALO",
+    text: "Ecco di nuovo il tuo codice: mostralo in reception o scrivici su WhatsApp.",
+  },
+  thanks: {
+    metaTitle: "Regalo prenotato! – Flex Fitness Casilina",
+    title: (nome?: string) =>
+      nome ? `FATTO, ${nome}! IL TUO REGALO È PRENOTATO 🎄` : "FATTO! IL TUO REGALO È PRENOTATO 🎄",
+    codeLabel: "IL TUO CODICE",
+    codeCaption: "2 mesi gratis + settimana di prova inclusa",
+    text: `Ti richiamiamo ${richiamo} per attivarlo. Fai uno screenshot di questa schermata e mostrala in reception.`,
+    whatsappCta: "SCRIVICI SU WHATSAPP",
+    whatsappMessage: (codice: string) =>
+      `Ciao Flex Fitness! Ho inquadrato il QR del volantino, il mio codice regalo è ${codice}.`,
+    directionsCta: "📍 PORTAMI IN PALESTRA",
+    instagram: "Seguici su Instagram",
+  },
+};

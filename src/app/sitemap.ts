@@ -4,7 +4,7 @@ import { getSiteUrl } from "@/lib/site";
 // Generato una volta al build (necessario anche per l'export statico).
 export const dynamic = "force-static";
 
-// /grazie è esclusa (§8).
+// /grazie, /qr e /qr/grazie sono escluse (§8).
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = getSiteUrl();
   const lastModified = new Date("2026-12-16");
