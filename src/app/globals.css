@@ -853,3 +853,100 @@ a:hover > .btn-arrow {
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Pagina /qr — pacco regalo del volantino di Natale
+ * ------------------------------------------------------------------------------------------- */
+.qr-bokeh {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(28px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.qr-gift {
+  display: block;
+  width: min(54vw, 260px);
+  margin-inline: auto;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 12px;
+}
+.qr-gift:focus-visible {
+  outline: 3px solid var(--flex-red);
+  outline-offset: 8px;
+}
+.qr-gift svg {
+  overflow: visible;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.qr-gift[data-state="closed"] svg {
+  animation: qr-wobble 3s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.qr-gift .qr-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+.qr-gift[data-state="open"] .qr-lid {
+  transform: translateY(-70%) rotate(-14deg);
+}
+.qr-gift .qr-light {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0.2);
+  transition:
+    opacity 0.5s ease 0.15s,
+    transform 0.7s ease 0.15s;
+}
+.qr-gift[data-state="open"] .qr-light {
+  opacity: 1;
+  transform: scaleY(1);
+}
+@keyframes qr-wobble {
+  0%,
+  78%,
+  100% {
+    transform: rotate(0deg);
+  }
+  82% {
+    transform: rotate(-4deg);
+  }
+  86% {
+    transform: rotate(4deg);
+  }
+  90% {
+    transform: rotate(-3deg);
+  }
+  94% {
+    transform: rotate(2deg);
+  }
+}
+.qr-voucher {
+  border: 3px dashed var(--flex-red);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(228 21 31 / 0.18), transparent 70%),
+    var(--flex-black-deep);
+}
+@media (prefers-reduced-motion: reduce) {
+  .qr-gift[data-state="closed"] svg {
+    animation: none;
+  }
+  .qr-gift .qr-lid,
+  .qr-gift .qr-light {
+    transition: opacity 0.4s ease;
+  }
+  .qr-gift[data-state="open"] .qr-lid {
+    transform: none;
+    opacity: 0;
+  }
+}

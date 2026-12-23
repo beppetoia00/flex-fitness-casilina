@@ -1,8 +1,8 @@
 # Flex Fitness Casilina — landing page lead generation
 
 Landing page singola, mobile-first, per la prova gratuita di 7 giorni "Flex Start" (specifica completa in `BRIEF.md`).
-Il modulo invia ogni contatto via email alla palestra (Web3Forms), lo salva in un Google Sheet di backup e porta alla
-pagina `/grazie`, dove scattano le conversioni (Meta Pixel, GA4, Google Ads) solo con il consenso cookie.
+Il modulo invia ogni contatto a uno script Google (account TP Agency) che lo salva nel foglio "Contatti sito Flex
+Fitness Casilina" e lo inoltra via email a flexfitnesscasilina@gmail.com, poi porta alla pagina `/grazie`, dove scattano le conversioni (Meta Pixel, GA4, Google Ads) solo con il consenso cookie.
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · lucide-react. Tutte le pagine sono statiche.
 
@@ -28,22 +28,30 @@ senza errori.
 
 | Variabile | A cosa serve | Dove si ottiene |
 |---|---|---|
-| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Invio delle email del modulo a flexfitnesscasilina@gmail.com. **Senza questa chiave il modulo mostra l'errore con il bottone WhatsApp.** | https://web3forms.com → inserire `flexfitnesscasilina@gmail.com` → la chiave arriva per email |
-| `NEXT_PUBLIC_SHEETS_WEBHOOK_URL` | Backup di ogni contatto nel foglio "Contatti" | URL `/exec` dell'Apps Script (vedi sotto) |
+| `NEXT_PUBLIC_SHEETS_WEBHOOK_URL` | **Invio dei contatti** (landing e /qr): lo script salva la riga nel foglio e manda l'email alla palestra. **Senza questo indirizzo il modulo mostra l'errore con il bottone WhatsApp.** Già impostata su Vercel (23/12/2026). | URL `/exec` dell'Apps Script (vedi sotto) |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Facoltativa: usata solo se lo script qui sopra non è configurato | https://web3forms.com |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel: `PageView`, `Lead` su /grazie, `Contact` sui click WhatsApp/telefono, `FindLocation` sulla mappa | Meta Events Manager → Origini dati → ID del pixel (solo cifre) |
 | `NEXT_PUBLIC_GA4_ID` | GA4: `generate_lead` su /grazie, `click_whatsapp`, `click_phone`, `click_directions` | GA4 → Amministrazione → Stream di dati → ID misurazione (`G-…`) |
 | `NEXT_PUBLIC_GOOGLE_ADS_ID` | Tag Google Ads | Google Ads → Obiettivi → Conversioni → tag (`AW-…`) |
 | `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL` | Etichetta della conversione "lead" (su /grazie) | Stessa conversione → parte dopo la barra in `send_to: 'AW-…/ETICHETTA'` |
 
-### Web3Forms (email)
-- La chiave è pubblica per design (va nel codice del browser).
-- Web3Forms rifiuta alcuni sottodomini gratuiti: se l'invio non funziona su `*.vercel.app`, provare sul dominio
-  definitivo o contattare il supporto Web3Forms. Verificare i limiti di invii mensili del piano gratuito.
-- Collaudo: fare un invio vero e controllare anche la cartella Spam di Gmail.
+### Script Google: foglio + email (attivo dal 23/12/2026)
+- Account: **tpagency.marketing@gmail.com**. Foglio: "Contatti sito Flex Fitness Casilina" (scheda "Contatti").
+  Progetto Apps Script con il codice di `docs/google-apps-script.js`, distribuito come app web
+  (esegui come: me · accesso: chiunque).
+- Ogni invio → una riga nel foglio + un'email a flexfitnesscasilina@gmail.com (inviata dall'account TP Agency,
+  "Rispondi" va al contatto). Limite Gmail: 100 email al giorno.
+- Colonne: Data e ora, Fonte (`landing` / `volantino-qr`), Nome, Cognome, Telefono, Email, Obiettivo, Fascia oraria,
+  Messaggio, Già iscritto, Codice regalo, Consenso marketing, Campagna, utm_source, utm_campaign, utm_content,
+  gclid, fbclid, Pagina.
+- Se modifichi lo script: Esegui il deployment → Gestisci deployment → modifica → Versione "Nuova versione"
+  (così l'URL `/exec` resta lo stesso).
 
-### Google Sheets (backup)
-Segui le istruzioni in testa a `docs/google-apps-script.js` (foglio "Contatti", intestazioni della riga 1, distribuzione
-come app web con accesso "Chiunque"), poi incolla l'URL `/exec` in `NEXT_PUBLIC_SHEETS_WEBHOOK_URL`.
+## Pagina `/qr` (volantino di Natale)
+Il QR stampato sul volantino 15×10 punta a `https://flex-fitness-casilina.vercel.app/qr`: **non cambiare questo
+percorso né togliere il dominio `*.vercel.app`**. Pacco regalo da aprire → "2 mesi gratis + settimana di prova
+inclusa" → modulo → `/qr/grazie` con il codice regalo `FLEX-XXXX`. Testi e condizioni in `src/content.ts` →
+`qrPromo` (`prize.conditions` vuoto = riga nascosta).
 
 ## Contenuti: tutto in `src/content.ts`
 

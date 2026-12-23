@@ -84,7 +84,9 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Web3Forms</strong>: servizio che inoltra alla nostra casella email i dati inviati con il modulo;
+          <strong>TP Agency</strong>, agenzia che gestisce il sito per nostro conto: riceve i dati del modulo con un
+          servizio Google (Apps Script) che li registra in un foglio Google Sheets e li inoltra via email alla nostra
+          casella;
         </li>
         <li>
           <strong>Google</strong> (Google Ireland Limited / Google LLC): casella email Gmail e foglio Google Sheets usato
@@ -101,7 +103,7 @@ export default function PrivacyPage() {
 
       <h2>6. Trasferimenti fuori dall&apos;Unione europea</h2>
       <p>
-        Alcuni fornitori (ad esempio Vercel, Google, Meta e Web3Forms) possono trattare i dati anche fuori dallo Spazio
+        Alcuni fornitori (ad esempio Vercel, Google e Meta) possono trattare i dati anche fuori dallo Spazio
         economico europeo, in particolare negli Stati Uniti. In questi casi il trasferimento avviene sulla base della
         decisione di adeguatezza della Commissione europea (EU-U.S. Data Privacy Framework) per i fornitori aderenti
         oppure delle clausole contrattuali standard approvate dalla Commissione (artt. 45 e 46 GDPR).

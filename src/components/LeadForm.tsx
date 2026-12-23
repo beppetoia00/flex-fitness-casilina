@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { LoaderCircle, Lock } from "lucide-react";
 import { contacts, form } from "@/content";
 import { env } from "@/lib/env";
-import { sendLead, WEB3FORMS_ENDPOINT } from "@/lib/submit";
+import { NATIVE_FORM_ACTION, sendLead } from "@/lib/submit";
 import { markLeadPending } from "@/lib/tracking";
 import {
   emptyLead,
@@ -41,7 +41,7 @@ function ErrorText({ id, children }: { id: string; children?: ReactNode }) {
 
 /**
  * §6 — L'UNICO modulo della pagina (`id="prova-gratuita"`): tutte le CTA portano qui.
- * Invio a Web3Forms (email) + Google Sheets (backup), redirect a /grazie?n={Nome}.
+ * Invio allo script Google (foglio + email alla palestra), redirect a /grazie?n={Nome}.
  */
 export function LeadForm() {
   const [values, setValues] = useState<LeadValues>(emptyLead);
@@ -143,12 +143,13 @@ export function LeadForm() {
       <form
         ref={formRef}
         method="post"
-        action={WEB3FORMS_ENDPOINT}
+        action={NATIVE_FORM_ACTION}
         noValidate={hydrated}
         onSubmit={onSubmit}
         className="mt-6 space-y-4"
       >
-        {/* Ripiego senza JavaScript: invio nativo a Web3Forms (mai GET con dati personali nell'URL). */}
+        {/* Ripiego senza JavaScript: invio nativo (POST, mai GET con dati personali nell'URL). */}
+        <input type="hidden" name="fonte" value="landing" />
         <input type="hidden" name="access_key" value={env.web3formsKey} />
         <input type="hidden" name="from_name" value={form.email.fromName} />
 
